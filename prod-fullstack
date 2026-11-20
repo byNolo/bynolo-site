@@ -5,6 +5,12 @@
 
 set -e
 
+# Use the project-pinned Node runtime, including under the systemd launcher.
+if [ -s "$HOME/.nvm/nvm.sh" ] && [ -f .nvmrc ]; then
+    source "$HOME/.nvm/nvm.sh"
+    nvm use --silent
+fi
+
 # Handle stop command
 if [ "$1" = "stop" ]; then
     FRONTEND_PORT=${2:-8080}
