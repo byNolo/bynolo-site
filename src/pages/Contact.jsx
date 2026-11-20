@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { ArrowUpRight, CheckCircle2, Code2, Loader2, Mail, Send } from "lucide-react";
 import PageShell from "../components/PageShell";
 import Section from "../components/Section";
@@ -34,13 +34,6 @@ export default function Contact() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState(null);
-  const timeoutRef = useRef(null);
-
-  useEffect(() => {
-    return () => {
-      if (timeoutRef.current) clearTimeout(timeoutRef.current);
-    };
-  }, []);
 
   const handleChange = (event) => {
     setFormData((current) => ({
@@ -51,16 +44,15 @@ export default function Contact() {
 
   const handleSubmit = async (event) => {
     event.preventDefault();
+    if (isSubmitting) return;
     setIsSubmitting(true);
     setError(null);
 
-    if (timeoutRef.current) clearTimeout(timeoutRef.current);
 
     try {
       await apiClient.submitContactForm(formData);
       setSubmitted(true);
       setFormData({ name: "", email: "", subject: "", message: "" });
-      timeoutRef.current = setTimeout(() => setSubmitted(false), 5000);
     } catch (err) {
       console.error("Failed to submit contact form:", err);
       setError("The form could not send right now. Email hello@bynolo.ca directly and I will still get it.");
@@ -117,36 +109,37 @@ export default function Contact() {
 
           <div className="rounded-[2rem] border border-white/10 bg-zinc-950/70 p-5 shadow-2xl shadow-black/25 backdrop-blur sm:p-8">
             {submitted ? (
-              <div className="grid min-h-96 place-items-center text-center">
+              <div role="status" aria-live="polite" className="grid min-h-96 place-items-center text-center">
                 <div>
                   <CheckCircle2 className="mx-auto mb-5 h-12 w-12 text-green-300" aria-hidden="true" />
                   <h2 className="text-3xl font-semibold text-white">Message sent.</h2>
                   <p className="mt-3 max-w-md text-zinc-400">Thanks for reaching out. I’ll reply as soon as I can with next steps or a few useful questions.</p>
+                  <button type="button" onClick={() => setSubmitted(false)} className="mt-6 rounded-full border border-white/20 px-5 py-3 font-medium text-green-300 hover:bg-white/5">Send another message</button>
                 </div>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="space-y-5">
-                {error && <div className="rounded-2xl border border-red-300/20 bg-red-500/10 p-4 text-sm text-red-100">{error}</div>}
+              <form onSubmit={handleSubmit} aria-busy={isSubmitting} className="space-y-5">
+                {error && <div role="alert" className="rounded-2xl border border-red-300/20 bg-red-500/10 p-4 text-sm text-red-100">{error}</div>}
 
                 <div className="grid gap-5 md:grid-cols-2">
                   <label className="block">
                     <span className="mb-2 block text-sm font-medium text-zinc-300">Name</span>
-                    <input className={inputClass} type="text" name="name" value={formData.name} onChange={handleChange} required placeholder="Your name" />
+                    <input className={inputClass} type="text" name="name" autoComplete="name" disabled={isSubmitting} value={formData.name} onChange={handleChange} required placeholder="Your name" />
                   </label>
                   <label className="block">
                     <span className="mb-2 block text-sm font-medium text-zinc-300">Email</span>
-                    <input className={inputClass} type="email" name="email" value={formData.email} onChange={handleChange} required placeholder="you@example.com" />
+                    <input className={inputClass} type="email" name="email" autoComplete="email" disabled={isSubmitting} value={formData.email} onChange={handleChange} required placeholder="you@example.com" />
                   </label>
                 </div>
 
                 <label className="block">
                   <span className="mb-2 block text-sm font-medium text-zinc-300">Subject</span>
-                  <input className={inputClass} type="text" name="subject" value={formData.subject} onChange={handleChange} required placeholder="Website redesign, app idea, automation..." />
+                  <input className={inputClass} type="text" name="subject" disabled={isSubmitting} value={formData.subject} onChange={handleChange} required placeholder="Website redesign, app idea, automation..." />
                 </label>
 
                 <label className="block">
                   <span className="mb-2 block text-sm font-medium text-zinc-300">Message</span>
-                  <textarea className={`${inputClass} min-h-44 resize-y`} name="message" value={formData.message} onChange={handleChange} required placeholder="What are you trying to build, fix, or improve?" />
+                  <textarea className={`${inputClass} min-h-44 resize-y`} name="message" disabled={isSubmitting} value={formData.message} onChange={handleChange} required placeholder="What are you trying to build, fix, or improve?" />
                 </label>
 
                 <button

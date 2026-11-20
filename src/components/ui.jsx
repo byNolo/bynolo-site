@@ -1,3 +1,5 @@
+import { useState } from "react";
+import { Link } from "react-router-dom";
 import { ArrowUpRight, Code2, RadioTower } from "lucide-react";
 
 export function Pill({ children, tone = "default" }) {
@@ -15,7 +17,10 @@ export function Pill({ children, tone = "default" }) {
 }
 
 export function ButtonLink({ href, to, children, variant = "primary", className = "", ...props }) {
-  const Component = to ? "a" : "a";
+  const destination = to || href || "#";
+  const internal = destination.startsWith("/") && !destination.startsWith("//");
+  const Component = internal ? Link : "a";
+  const linkProps = internal ? { to: destination } : { href: destination };
   const targetProps = href?.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {};
   const variants = {
     primary: "bg-green-400 text-[#041008] hover:bg-green-300",
@@ -25,7 +30,7 @@ export function ButtonLink({ href, to, children, variant = "primary", className 
 
   return (
     <Component
-      href={to || href}
+      {...linkProps}
       className={`inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold transition ${variants[variant]} ${className}`}
       {...targetProps}
       {...props}
@@ -35,14 +40,18 @@ export function ButtonLink({ href, to, children, variant = "primary", className 
   );
 }
 
-export function InterfacePreview({ image, title, className = "" }) {
-  if (image) {
+export function InterfacePreview({ image, title, priority = false, className = "" }) {
+  const [failedImage, setFailedImage] = useState(null);
+  if (image && failedImage !== image) {
     return (
       <img
         src={image}
+        onError={() => setFailedImage(image)}
         alt={`${title} interface preview`}
-        className={`h-full w-full object-cover transition duration-700 group-hover:scale-[1.025] ${className}`}
-        loading="lazy"
+        className={`h-full w-full object-cover object-top transition duration-700 group-hover:scale-[1.025] ${className}`}
+        loading={priority ? "eager" : "lazy"}
+        fetchPriority={priority ? "high" : "auto"}
+        decoding="async"
       />
     );
   }
@@ -93,9 +102,9 @@ export function ShowcaseCard({ item, href, image, kicker, impact, tags = [], sta
               <h3 className="text-xl font-semibold text-white sm:text-2xl">{item.title}</h3>
               <p className="mt-3 text-sm leading-6 text-zinc-400">{impact || item.description}</p>
             </div>
-            <span className="rounded-full border border-white/10 bg-white/[0.04] p-2 text-green-300 transition group-hover:border-green-300/40 group-hover:bg-green-300/10">
+            {disabled ? <Pill tone="muted">Coming soon</Pill> : <span className="rounded-full border border-white/10 bg-white/[0.04] p-2 text-green-300 transition group-hover:border-green-300/40 group-hover:bg-green-300/10">
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-            </span>
+            </span>}
           </div>
           {tags.length > 0 && (
             <div className="mt-5 flex flex-wrap gap-2">

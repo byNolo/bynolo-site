@@ -41,7 +41,7 @@ export default function Projects() {
         <div className="mx-auto max-w-7xl">
           <div className="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:items-end">
             <div>
-              <h1 className="text-5xl font-semibold leading-[0.98] text-white sm:text-6xl lg:text-7xl">Projects with a reason to exist.</h1>
+              <h1 className="text-5xl font-semibold leading-[0.98] text-white sm:text-6xl lg:text-7xl">Built to be used.</h1>
               <p className="mt-6 max-w-2xl text-lg leading-8 text-zinc-300">
                 byNolo work usually starts as a real itch: a shared login system, a voting ritual, a better hub, or a playful tool that deserves to become usable.
               </p>
@@ -49,10 +49,10 @@ export default function Projects() {
             <div className="rounded-[1.75rem] border border-white/10 bg-white/[0.04] p-5">
               <div className="flex items-center gap-3">
                 <MonitorDot className="h-5 w-5 text-green-300" aria-hidden="true" />
-                <p className="text-sm font-semibold text-white">A tighter look at the work.</p>
+                <p className="text-sm font-semibold text-white">Explore the projects.</p>
               </div>
               <p className="mt-3 text-sm leading-6 text-zinc-400">
-                Live tools, experiments, and product surfaces are grouped with a little more context and a lot less filler.
+                Read what each project does, see the technology behind it, and visit the app or its source code.
               </p>
             </div>
           </div>
@@ -113,8 +113,8 @@ export default function Projects() {
       <section className="px-5 py-16 sm:px-8 lg:px-12 lg:py-24">
         <div className="mx-auto flex max-w-7xl flex-col gap-6 rounded-[2rem] border border-white/10 bg-zinc-950/70 p-6 sm:p-8 lg:flex-row lg:items-center lg:justify-between">
           <div>
-            <p className="text-sm font-semibold uppercase tracking-[0.22em] text-green-300">Want the live surfaces?</p>
-            <h2 className="mt-3 text-3xl font-semibold text-white">The hub connects the usable pieces.</h2>
+            <p className="text-sm font-semibold uppercase tracking-[0.22em] text-green-300">Looking for an app?</p>
+            <h2 className="mt-3 text-3xl font-semibold text-white">Find apps and services in the hub.</h2>
           </div>
           <Link to="/hub" className="inline-flex items-center justify-center gap-2 rounded-full bg-green-400 px-5 py-3 text-sm font-semibold text-[#041008] transition hover:bg-green-300">
             Open the hub <ArrowRight className="h-4 w-4" aria-hidden="true" />

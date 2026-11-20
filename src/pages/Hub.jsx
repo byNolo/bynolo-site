@@ -51,7 +51,7 @@ function HubCard({ item, categories }) {
   const previewImage = item.screenshot_url || item.showcase_image_url || null;
   const content = (
     <article className="group h-full overflow-hidden rounded-[1.5rem] border border-white/10 bg-zinc-950/70 shadow-xl shadow-black/20 backdrop-blur transition hover:border-green-300/30 hover:bg-zinc-900/80">
-      <div className="aspect-[16/9] overflow-hidden border-b border-white/10 bg-zinc-900">
+      <div className="aspect-[16/10] overflow-hidden border-b border-white/10 bg-zinc-900">
         <InterfacePreview image={previewImage} title={item.title} className="opacity-90 group-hover:opacity-100" />
       </div>
       <div className="p-5">
@@ -150,7 +150,7 @@ export default function Hub() {
             <div>
               <h1 className="text-5xl font-semibold leading-[0.98] text-white sm:text-6xl lg:text-7xl">The byNolo hub.</h1>
               <p className="mt-6 max-w-2xl text-lg leading-8 text-zinc-300">
-                A cleaner launch surface for the apps, services, sites, and tools that make up the byNolo ecosystem.
+                Apps, services, and tools byNolo. Find what you need, check its status, and open it here.
               </p>
             </div>
             <div className="grid grid-cols-3 gap-3">
@@ -175,6 +175,7 @@ export default function Hub() {
             <button
               type="button"
               onClick={() => setSelectedCategory("all")}
+              aria-pressed={selectedCategory === "all"}
               className={`rounded-full border px-4 py-2 text-sm font-semibold transition ${
                 selectedCategory === "all" ? "border-green-300/40 bg-green-300/15 text-green-100" : "border-white/10 bg-white/[0.04] text-zinc-400 hover:text-white"
               }`}

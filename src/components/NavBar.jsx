@@ -1,5 +1,5 @@
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, NavLink } from "react-router-dom";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, Menu, X } from "lucide-react";
@@ -15,6 +15,8 @@ export default function NavBar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const shouldReduceMotion = useReducedMotion();
+  const menuButtonRef = useRef(null);
+  const menuPanelRef = useRef(null);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -29,6 +31,7 @@ export default function NavBar() {
     const handleEscapeKey = (event) => {
       if (event.key === 'Escape' && isMobileMenuOpen) {
         setIsMobileMenuOpen(false);
+        menuButtonRef.current?.focus();
       }
     };
 
@@ -55,6 +58,25 @@ export default function NavBar() {
         document.body.style.overflow = originalOverflow;
       };
     }
+  }, [isMobileMenuOpen]);
+
+  useEffect(() => {
+    if (!isMobileMenuOpen) return;
+    const desktop = window.matchMedia("(min-width: 768px)");
+    const handleResize = () => {
+      if (desktop.matches) setIsMobileMenuOpen(false);
+    };
+    const handleOutsidePress = (event) => {
+      if (!menuPanelRef.current?.contains(event.target) && !menuButtonRef.current?.contains(event.target)) {
+        setIsMobileMenuOpen(false);
+      }
+    };
+    desktop.addEventListener("change", handleResize);
+    document.addEventListener("pointerdown", handleOutsidePress);
+    return () => {
+      desktop.removeEventListener("change", handleResize);
+      document.removeEventListener("pointerdown", handleOutsidePress);
+    };
   }, [isMobileMenuOpen]);
 
   return (
@@ -108,8 +130,9 @@ export default function NavBar() {
           <button
             type="button"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="rounded-full border border-white/10 bg-white/[0.04] p-2 text-zinc-200 transition hover:border-green-300/40 hover:text-white md:hidden"
-            aria-label="Toggle mobile menu"
+            className="grid h-11 w-11 place-items-center rounded-full border border-white/10 bg-white/[0.04] p-2 text-zinc-200 transition hover:border-green-300/40 hover:text-white md:hidden"
+            ref={menuButtonRef}
+            aria-label={isMobileMenuOpen ? "Close navigation" : "Open navigation"}
             aria-expanded={isMobileMenuOpen}
             aria-controls="mobile-menu-panel"
           >
@@ -122,22 +145,23 @@ export default function NavBar() {
         {isMobileMenuOpen && (
           <motion.div
             id="mobile-menu-panel"
+            ref={menuPanelRef}
             initial={shouldReduceMotion ? false : { opacity: 0, y: -20 }}
             animate={shouldReduceMotion ? false : { opacity: 1, y: 0 }}
             exit={shouldReduceMotion ? false : { opacity: 0, y: -20 }}
             transition={shouldReduceMotion ? false : { duration: 0.2 }}
-            className="fixed left-4 right-4 top-20 z-40 rounded-[1.5rem] border border-white/10 bg-[#07100d]/95 p-3 shadow-2xl shadow-black/40 backdrop-blur-xl md:hidden"
+            className="fixed left-4 right-4 top-24 z-40 max-h-[calc(100dvh-7rem)] overflow-y-auto rounded-[1.5rem] border border-white/10 bg-[#07100d]/95 p-3 shadow-2xl shadow-black/40 backdrop-blur-xl md:hidden"
           >
             <div className="flex flex-col gap-1">
               {navItems.map((item) => (
-                <Link
+                <NavLink
                   key={item.to}
                   to={item.to}
                   className="rounded-2xl px-4 py-3 text-base font-medium text-zinc-200 transition hover:bg-white/[0.05] hover:text-white"
                   onClick={() => setIsMobileMenuOpen(false)}
                 >
                   {item.label}
-                </Link>
+                </NavLink>
               ))}
               <Link
                 to="/contact"

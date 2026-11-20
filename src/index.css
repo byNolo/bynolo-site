@@ -109,3 +109,29 @@ textarea:focus-visible {
     scroll-behavior: auto !important;
   }
 }
+
+.skip-link {
+  position: fixed;
+  top: 1rem;
+  left: 1rem;
+  z-index: 100;
+  padding: 0.75rem 1rem;
+  border-radius: 0.75rem;
+  background: #86efac;
+  color: #07100d;
+  font-weight: 600;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+#main-content {
+  scroll-margin-top: 6rem;
+}
+
+input:disabled,
+textarea:disabled {
+  opacity: 0.65;
+}

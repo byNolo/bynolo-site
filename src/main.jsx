@@ -10,6 +10,7 @@ import Contact from "./pages/Contact.jsx";
 import PrivacyPolicy from "./pages/PrivacyPolicy.jsx";
 import TermsOfService from "./pages/TermsOfService.jsx";
 import Layout from "./components/Layout.jsx";
+import NotFound from "./pages/NotFound.jsx";
 
 // Lazy load Hub component for code splitting
 const Hub = React.lazy(() => import("./pages/Hub.jsx"));
@@ -25,6 +26,7 @@ const router = createBrowserRouter([
       { path: "/contact", element: <Contact /> },
       { path: "/privacy", element: <PrivacyPolicy /> },
       { path: "/terms", element: <TermsOfService /> },
+      { path: "*", element: <NotFound /> },
       { 
         path: "/hub", 
         element: (

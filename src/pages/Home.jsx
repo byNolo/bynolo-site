@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, ArrowUpRight, Code2, Compass, Layers3, ServerCog } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
@@ -13,21 +13,25 @@ function imageFor(item) {
 }
 
 export default function Home() {
+  const reduceMotion = useReducedMotion();
   const [featured, setFeatured] = useState([]);
   const [hubItems, setHubItems] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
 
   useEffect(() => {
     let cancelled = false;
 
     const fetchHomeData = async () => {
       try {
-        const [projectsResponse, hubResponse] = await Promise.all([
+        const [projectsResponse, hubResponse] = await Promise.allSettled([
           apiClient.getProjects(),
           apiClient.getHubItems(),
         ]);
         if (!cancelled) {
-          setFeatured(projectsResponse.projects?.slice(0, 3) || []);
-          setHubItems(hubResponse.items?.slice(0, 4) || []);
+          setFeatured(projectsResponse.value?.projects?.slice(0, 3) || []);
+          if (projectsResponse.status === "rejected") setError("Projects could not load. Please try again shortly, or browse my work on GitHub.");
+          setHubItems(hubResponse.value?.items?.slice(0, 4) || []);
         }
       } catch (error) {
         console.error("Failed to fetch home data:", error);
@@ -35,6 +39,8 @@ export default function Home() {
           setFeatured([]);
           setHubItems([]);
         }
+      } finally {
+        if (!cancelled) setLoading(false);
       }
     };
 
@@ -52,7 +58,7 @@ export default function Home() {
       <section className="px-5 pb-14 pt-32 sm:px-8 lg:px-12 lg:pb-24 lg:pt-40">
         <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
           <motion.div
-            initial={{ opacity: 0, y: 18 }}
+            initial={reduceMotion ? false : { opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: "easeOut" }}
           >
@@ -63,36 +69,36 @@ export default function Home() {
               I build polished web products with the practical parts included: front ends, APIs, auth, deployment, and the little details that make a site feel hand-made.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <ButtonLink href="/hub">
-                Launch the hub <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              <ButtonLink href="/projects">
+                See the work <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </ButtonLink>
-              <ButtonLink href="/projects" variant="secondary">
-                See the work <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              <ButtonLink href="/contact" variant="secondary">
+                Get in touch <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </ButtonLink>
             </div>
             <div className="mt-10 grid max-w-2xl grid-cols-3 gap-3">
               {[
-                ["5+", "live surfaces"],
+                ["Web apps", "Built for people"],
                 ["Full-stack", "React + Flask"],
-                ["Self-hosted", "when it fits"],
+                ["Self-hosted", "Built to maintain"],
               ].map(([value, label]) => (
                 <div key={label} className="rounded-2xl border border-white/10 bg-white/[0.04] p-4">
                   <div className="text-2xl font-semibold text-green-300">{value}</div>
-                  <div className="mt-1 text-xs uppercase tracking-[0.18em] text-zinc-500">{label}</div>
+                  <div className="mt-1 text-xs uppercase tracking-[0.18em] text-zinc-400">{label}</div>
                 </div>
               ))}
             </div>
           </motion.div>
 
           <motion.div
-            initial={{ opacity: 0, y: 24 }}
+            initial={reduceMotion ? false : { opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.15, ease: "easeOut" }}
             className="relative"
           >
             <div className="rounded-[2rem] border border-white/10 bg-zinc-950/70 p-3 shadow-2xl shadow-black/40 backdrop-blur">
               <div className="aspect-[16/10] overflow-hidden rounded-[1.35rem] bg-zinc-900">
-                <InterfacePreview image={imageFor(heroProject)} title={heroProject?.title || "byNolo portfolio"} />
+                <InterfacePreview priority image={imageFor(heroProject)} title={heroProject?.title || "byNolo portfolio"} />
               </div>
             </div>
             <div className="absolute -bottom-6 left-6 right-6 rounded-3xl border border-green-300/20 bg-[#07100d]/90 p-5 shadow-2xl shadow-black/40 backdrop-blur-xl">
@@ -101,8 +107,8 @@ export default function Home() {
                   <ServerCog className="h-5 w-5" aria-hidden="true" />
                 </div>
                 <div>
-                  <p className="text-sm font-semibold text-white">A studio site with a real ecosystem behind it.</p>
-                  <p className="text-xs text-zinc-500">Apps, services, experiments, and contact all in one place.</p>
+                  <p className="text-sm font-semibold text-white">Independent projects, from idea to deployment.</p>
+                  <p className="text-xs text-zinc-400">Explore the work and try the tools I build.</p>
                 </div>
               </div>
             </div>
@@ -112,8 +118,8 @@ export default function Home() {
 
       <Section
         eyebrow="Selected work"
-        title="Current work with context."
-        copy="The work should tell you what was built, why it exists, and where it fits in the byNolo ecosystem."
+        title="A few things I’ve built."
+        copy="Web apps, shared services, and experiments. Explore what each one does and try it for yourself."
       >
         {featured.length > 0 ? (
           <div className="grid gap-6 lg:grid-cols-3">
@@ -133,12 +139,13 @@ export default function Home() {
           </div>
         ) : (
           <div className="rounded-[1.5rem] border border-white/10 bg-white/[0.04] p-6 text-zinc-300">
-            Portfolio work is being curated in the CMS.
+            {loading ? "Loading selected projects…" : error || "New projects will appear here soon."}
+            {error && <a href="https://github.com/byNolo" className="mt-3 block font-medium text-green-300">Browse GitHub</a>}
           </div>
         )}
       </Section>
 
-      <Section eyebrow="What I build" title="A small studio that can handle the whole product surface.">
+      <Section eyebrow="What I build" title="Websites, apps, and the systems behind them.">
         <div className="grid gap-4 lg:grid-cols-3">
           {[Code2, Layers3, Compass].map((Icon, index) => (
             <article key={services[index].title} className="rounded-[1.5rem] border border-white/10 bg-white/[0.04] p-6">
@@ -152,7 +159,7 @@ export default function Home() {
         </div>
       </Section>
 
-      <Section eyebrow="Process" title="The work is designed to survive contact with reality.">
+      <Section eyebrow="Process" title="From a useful idea to a working product.">
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
           {process.map((step, index) => (
             <div key={step} className="rounded-[1.5rem] border border-white/10 bg-zinc-950/60 p-6">
@@ -166,9 +173,9 @@ export default function Home() {
       <section className="px-5 py-16 sm:px-8 lg:px-12 lg:py-24">
         <div className="mx-auto grid max-w-7xl gap-8 rounded-[2rem] border border-green-300/20 bg-green-300/[0.06] p-6 sm:p-8 lg:grid-cols-[0.85fr_1.15fr] lg:p-10">
           <div>
-            <h2 className="text-3xl font-semibold text-white sm:text-4xl">The hub is still the front door to everything live.</h2>
+            <h2 className="text-3xl font-semibold text-white sm:text-4xl">Explore the apps and tools.</h2>
             <p className="mt-4 text-zinc-300">
-              The command-center idea stays, now with clearer status, purpose, and launch context for each app and service.
+              Find a tool, see what it does, and open it from the hub. Each listing includes its current development status.
             </p>
             <Link to="/hub" className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-green-300 transition hover:text-green-200">
               Open hub <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -178,7 +185,7 @@ export default function Home() {
             {(hubItems.length ? hubItems : featured).slice(0, 4).map((item) => (
               <div key={item.id || item.title} className="rounded-2xl border border-white/10 bg-[#07100d]/75 p-4">
                 <p className="text-sm font-semibold text-white">{item.title}</p>
-                <p className="mt-2 line-clamp-2 text-xs leading-5 text-zinc-500">{item.impact || item.description}</p>
+                <p className="mt-2 line-clamp-2 text-xs leading-5 text-zinc-400">{item.impact || item.description}</p>
               </div>
             ))}
           </div>

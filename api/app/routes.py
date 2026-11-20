@@ -2,6 +2,7 @@ from flask import Blueprint, jsonify, request
 from .models import db, Project, ContactSubmission, SiteStats, HubItem, Category, SiteSetting
 from datetime import datetime
 import re
+from .previews import share_screenshots
 
 # Create API blueprint
 api_bp = Blueprint('api', __name__)
@@ -19,7 +20,10 @@ def get_projects():
             Project.featured == True,
             Project.visibility != 'archived'
         ).order_by(Project.order_index.asc(), Project.created_at.desc()).all()
-        projects_data = [project.to_dict() for project in projects]
+        hub_previews = [item.to_dict() for item in HubItem.query.filter(
+            HubItem.featured == True, HubItem.visibility != 'archived'
+        ).all()]
+        projects_data = share_screenshots([project.to_dict() for project in projects], hub_previews)
         return jsonify({'projects': projects_data, 'count': len(projects_data)})
     except Exception as e:
         return jsonify({'error': 'Failed to fetch projects'}), 500
@@ -29,7 +33,10 @@ def get_project(project_id):
     """Get a specific project by ID"""
     try:
         project = Project.query.get_or_404(project_id)
-        return jsonify(project.to_dict())
+        counterparts = [item.to_dict() for item in HubItem.query.filter(
+            HubItem.featured == True, HubItem.visibility != 'archived'
+        ).all()]
+        return jsonify(share_screenshots([project.to_dict()], counterparts)[0])
     except Exception as e:
         return jsonify({'error': 'Project not found'}), 404
 
@@ -54,7 +61,10 @@ def get_hub_items():
             query = query.filter(HubItem.status == status_filter)
         
         hub_items = query.order_by(HubItem.order_index.asc(), HubItem.created_at.desc()).all()
-        items_data = [item.to_dict() for item in hub_items]
+        project_previews = [project.to_dict() for project in Project.query.filter(
+            Project.featured == True, Project.visibility != 'archived'
+        ).all()]
+        items_data = share_screenshots([item.to_dict() for item in hub_items], project_previews)
         
         return jsonify({
             'items': items_data, 
@@ -72,7 +82,10 @@ def get_hub_item(item_id):
     """Get a specific hub item by ID"""
     try:
         item = HubItem.query.get_or_404(item_id)
-        return jsonify(item.to_dict())
+        counterparts = [project.to_dict() for project in Project.query.filter(
+            Project.featured == True, Project.visibility != 'archived'
+        ).all()]
+        return jsonify(share_screenshots([item.to_dict()], counterparts)[0])
     except Exception as e:
         return jsonify({'error': 'Hub item not found'}), 404
 

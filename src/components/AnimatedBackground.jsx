@@ -1,6 +1,8 @@
-import React, { useEffect, useRef } from 'react';
+import { useEffect, useRef } from 'react';
+import { useReducedMotion } from 'framer-motion';
 
 export default function AnimatedBackground({ className = "fixed inset-0 h-screen w-screen max-w-full" }) {
+  const reduceMotion = useReducedMotion();
   const canvasRef = useRef(null);
   const particlesRef = useRef([]);
   const mouseRef = useRef({ x: 0, y: 0 });
@@ -8,9 +10,10 @@ export default function AnimatedBackground({ className = "fixed inset-0 h-screen
 
   useEffect(() => {
     const canvas = canvasRef.current;
-    if (!canvas) return;
+    if (!canvas || reduceMotion) return;
 
     const ctx = canvas.getContext('2d');
+    if (!ctx) return;
     
     // Initialize particles
     const initParticles = () => {
@@ -63,6 +66,10 @@ export default function AnimatedBackground({ className = "fixed inset-0 h-screen
 
     // Animation loop
     const animate = () => {
+      if (document.hidden) {
+        animationRef.current = null;
+        return;
+      }
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       
       particlesRef.current.forEach((particle, index) => {
@@ -125,9 +132,19 @@ export default function AnimatedBackground({ className = "fixed inset-0 h-screen
       animationRef.current = requestAnimationFrame(animate);
     };
 
+    const handleVisibility = () => {
+      if (document.hidden) {
+        cancelAnimationFrame(animationRef.current);
+        animationRef.current = null;
+      } else if (animationRef.current === null) {
+        animate();
+      }
+    };
+    document.addEventListener('visibilitychange', handleVisibility);
     animate();
 
     return () => {
+      document.removeEventListener('visibilitychange', handleVisibility);
       window.removeEventListener('resize', resizeCanvas);
       window.removeEventListener('mousemove', handleMouseMove);
       resizeObserver?.disconnect();
@@ -135,11 +152,12 @@ export default function AnimatedBackground({ className = "fixed inset-0 h-screen
         cancelAnimationFrame(animationRef.current);
       }
     };
-  }, []);
+  }, [reduceMotion]);
 
   return (
     <canvas
       ref={canvasRef}
+      aria-hidden="true"
       className={`${className} pointer-events-none z-0 block max-w-full`}
       style={{ background: 'transparent', display: 'block' }}
     />

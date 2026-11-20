@@ -29,7 +29,7 @@ export default function About() {
         </div>
       </section>
 
-      <Section eyebrow="Principles" title="The taste is in the decisions you do not outsource.">
+      <Section eyebrow="Principles" title="What matters in my work.">
         <div className="grid gap-5 md:grid-cols-3">
           {[Wrench, ServerCog, Home].map((Icon, index) => (
             <article key={principles[index].title} className="rounded-[1.5rem] border border-white/10 bg-white/[0.04] p-6">
@@ -59,7 +59,7 @@ export default function About() {
             <Cpu className="h-8 w-8 text-green-300" aria-hidden="true" />
             <h3 className="mt-5 text-2xl font-semibold text-white">byNolo is both portfolio and playground.</h3>
             <p className="mt-3 text-sm leading-6 text-zinc-300">
-              That means the site should show the company’s taste while also exposing the live tools, service thinking, and self-hosted habits behind it.
+              I use this space to share finished projects, test new ideas, and keep the tools I use accessible to others.
             </p>
           </div>
           <div className="space-y-3">
