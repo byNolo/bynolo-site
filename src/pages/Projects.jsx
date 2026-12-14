@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
-import { ArrowRight, Loader2, MonitorDot } from "lucide-react";
+import { ArrowRight, Loader2 } from "lucide-react";
 import { Link } from "react-router-dom";
 import PageShell from "../components/PageShell";
 import Section from "../components/Section";
-import { EmptyState, ProjectLinks, ShowcaseCard } from "../components/ui";
+import { EmptyState, InterfacePreview, Pill, ProjectLinks, ShowcaseCard } from "../components/ui";
 import apiClient from "../services/api";
 
 function imageFor(project) {
@@ -34,28 +34,17 @@ export default function Projects() {
   }, []);
 
   const leadProject = projects[0];
+  const leadHref = leadProject?.live_url || leadProject?.github_url || null;
 
   return (
     <PageShell dense>
-      <section className="px-5 pb-12 pt-32 sm:px-8 lg:px-12 lg:pt-40">
+      <section className="px-5 pb-4 pt-28 sm:px-8 sm:pb-6 sm:pt-32 lg:px-12 lg:pt-36">
         <div className="mx-auto max-w-7xl">
-          <div className="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:items-end">
-            <div>
-              <h1 className="text-5xl font-semibold leading-[0.98] text-white sm:text-6xl lg:text-7xl">Built to be used.</h1>
-              <p className="mt-6 max-w-2xl text-lg leading-8 text-zinc-300">
-                byNolo work usually starts as a real itch: a shared login system, a voting ritual, a better hub, or a playful tool that deserves to become usable.
-              </p>
-            </div>
-            <div className="rounded-[1.75rem] border border-white/10 bg-white/[0.04] p-5">
-              <div className="flex items-center gap-3">
-                <MonitorDot className="h-5 w-5 text-green-300" aria-hidden="true" />
-                <p className="text-sm font-semibold text-white">Explore the projects.</p>
-              </div>
-              <p className="mt-3 text-sm leading-6 text-zinc-400">
-                Read what each project does, see the technology behind it, and visit the app or its source code.
-              </p>
-            </div>
-          </div>
+          <p className="text-xs font-semibold uppercase tracking-[0.28em] text-green-300">Projects</p>
+          <h1 className="mt-4 text-5xl font-semibold leading-[0.98] text-white sm:text-6xl lg:text-7xl">Built to be used.</h1>
+          <p className="mt-5 max-w-2xl text-lg leading-8 text-zinc-300">
+            byNolo work usually starts as a real itch: a shared login system, a voting ritual, a better hub, or a playful tool that deserves to become usable.
+          </p>
         </div>
       </section>
 
@@ -72,20 +61,42 @@ export default function Projects() {
               <EmptyState title="No projects found" copy="There is no featured work to show right now." />
             ) : (
               <>
-                <div className="mb-12 grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
-                  <ShowcaseCard
-                    item={leadProject}
-                    href={leadProject.live_url || leadProject.github_url}
-                    image={imageFor(leadProject)}
-                    kicker={leadProject.kicker}
-                    impact={leadProject.impact}
-                    tags={leadProject.tech_stack}
-                    status={leadProject.status}
-                  />
-                  <div>
-                    <p className="text-xs font-semibold uppercase tracking-[0.28em] text-green-300">Featured build</p>
+                <div className="mb-12 grid gap-6 rounded-[2rem] border border-white/10 bg-zinc-950/70 p-4 shadow-2xl shadow-black/25 backdrop-blur sm:p-6 lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:gap-8">
+                  {leadHref ? (
+                    <a
+                      href={leadHref}
+                      target={leadHref.startsWith("http") ? "_blank" : undefined}
+                      rel={leadHref.startsWith("http") ? "noopener noreferrer" : undefined}
+                      className="group block aspect-[16/10] overflow-hidden rounded-[1.25rem] border border-white/10 bg-zinc-900"
+                    >
+                      <InterfacePreview image={imageFor(leadProject)} title={leadProject.title} priority />
+                    </a>
+                  ) : (
+                    <div className="aspect-[16/10] overflow-hidden rounded-[1.25rem] border border-white/10 bg-zinc-900">
+                      <InterfacePreview image={imageFor(leadProject)} title={leadProject.title} priority />
+                    </div>
+                  )}
+                  <div className="px-2 py-2 sm:px-0">
+                    <div className="flex flex-wrap items-center gap-2.5">
+                      <p className="text-xs font-semibold uppercase tracking-[0.28em] text-green-300">Featured build</p>
+                      {leadProject.kicker && <Pill>{leadProject.kicker}</Pill>}
+                      {leadProject.status && (
+                        <Pill tone={leadProject.status === "Live" || leadProject.status === "Active" ? "live" : "muted"}>
+                          {leadProject.status}
+                        </Pill>
+                      )}
+                    </div>
                     <h2 className="mt-4 text-3xl font-semibold text-white sm:text-4xl">{leadProject.title}</h2>
                     <p className="mt-4 text-base leading-7 text-zinc-300">{leadProject.description}</p>
+                    {leadProject.tech_stack?.length > 0 && (
+                      <div className="mt-5 flex flex-wrap gap-2">
+                        {leadProject.tech_stack.slice(0, 5).map((tag) => (
+                          <span key={tag} className="rounded-full bg-white/[0.04] px-3 py-1 text-xs text-zinc-400">
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
+                    )}
                     <ProjectLinks github={leadProject.github_url} live={leadProject.live_url} />
                   </div>
                 </div>
