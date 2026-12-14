@@ -150,7 +150,7 @@ export default function Hub() {
             <div>
               <h1 className="text-5xl font-semibold leading-[0.98] text-white sm:text-6xl lg:text-7xl">The byNolo hub.</h1>
               <p className="mt-6 max-w-2xl text-lg leading-8 text-zinc-300">
-                Apps, services, and tools byNolo. Find what you need, check its status, and open it here.
+                Live products, shared services, and in-house tools operated by byNolo. Check current status and launch them directly.
               </p>
             </div>
             <div className="grid grid-cols-3 gap-3">

@@ -44,10 +44,10 @@ const sections = [
     ),
   },
   {
-    title: "Changes & contact",
+    title: "Governing law & changes",
     body: (
       <p className="text-zinc-300">
-        We may update these terms from time to time by updating the date above. Questions can be sent to{" "}
+        These terms are governed by the laws of Ontario and the federal laws of Canada applicable there. We may update these terms from time to time by updating the date above. Questions can be sent to{" "}
         <a href="mailto:hello@bynolo.ca" className="text-green-300 underline decoration-green-300/40 underline-offset-4 transition hover:text-green-200">
           hello@bynolo.ca
         </a>{" "}
@@ -73,7 +73,8 @@ export default function TermsOfService() {
           <div className="mt-10 rounded-[2rem] border border-white/10 bg-zinc-950/70 p-6 shadow-2xl shadow-black/25 backdrop-blur sm:p-10">
             <p className="text-base leading-7 text-zinc-300">
               These terms govern your access to and use of <span className="text-white">bynolo.ca</span>, operated by{" "}
-              <span className="font-medium text-white">byNolo</span>.
+              <span className="font-medium text-white">byNolo</span> (registered business name:{" "}
+              <span className="text-white">BYNOLO</span>), a sole proprietorship registered in Ontario, Canada.
             </p>
 
             <div className="mt-8 divide-y divide-white/10">

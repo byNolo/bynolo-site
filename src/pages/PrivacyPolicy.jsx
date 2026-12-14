@@ -76,7 +76,8 @@ export default function PrivacyPolicy() {
 
           <div className="mt-10 rounded-[2rem] border border-white/10 bg-zinc-950/70 p-6 shadow-2xl shadow-black/25 backdrop-blur sm:p-10">
             <p className="text-base leading-7 text-zinc-300">
-              This Privacy Policy explains how <span className="font-medium text-white">byNolo</span> handles information collected through{" "}
+              This Privacy Policy explains how <span className="font-medium text-white">byNolo</span> (registered business name:{" "}
+              <span className="text-white">BYNOLO</span>), a sole proprietorship registered in Ontario, Canada, handles information collected through{" "}
               <span className="text-white">bynolo.ca</span>.
             </p>
 

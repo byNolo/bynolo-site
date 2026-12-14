@@ -7,13 +7,13 @@ import Footer from "./Footer";
 import ScrollToTop from "./ScrollToTop";
 
 const pageDetails = {
-  "/": ["byNolo — Web Development & Independent Projects", "Websites, web apps, and self-hosted tools by Sam, the developer behind byNolo. Explore the projects or get in touch to build something together."],
-  "/projects": ["Projects | byNolo", "Explore web apps, shared services, and independent projects built by Sam. See what each project does and explore its code."],
-  "/hub": ["App & Service Hub | byNolo", "Find apps, services, and tools byNolo. Check their development status and open them from one place."],
-  "/about": ["About Sam | byNolo", "Meet Sam, the developer behind byNolo, and learn about the tools and principles behind his work."],
-  "/contact": ["Contact | byNolo", "Get in touch with Sam about a website, web app, automation, or collaboration."],
-  "/privacy": ["Privacy Policy | byNolo", "How byNolo handles information when you visit the site or get in touch."],
-  "/terms": ["Terms of Service | byNolo", "Terms for using the byNolo website and services."],
+  "/": ["byNolo — Web Development, Apps & Self-Hosted Systems", "byNolo is an independent web development studio in Ontario, Canada, building websites, web apps, and self-hosted software. Explore our products or start a build."],
+  "/projects": ["Work & Projects | byNolo", "Web apps, shared services, and independent software built by byNolo. Explore what each project does and inspect the stack."],
+  "/hub": ["Products & Hub | byNolo", "Live apps, services, and self-hosted tools operated by byNolo. Check current status and launch them from one place."],
+  "/about": ["About byNolo & Founder | byNolo", "Learn about byNolo—an Ontario-based solo software studio—and meet Sam, the founder and developer behind the work."],
+  "/contact": ["Contact | byNolo", "Start a project or get in touch with byNolo for websites, web apps, APIs, and self-hosted systems."],
+  "/privacy": ["Privacy Policy | byNolo", "How byNolo handles information collected through bynolo.ca."],
+  "/terms": ["Terms of Service | byNolo", "Terms governing access to and use of bynolo.ca, operated by byNolo."],
 };
 
 export default function Layout() {

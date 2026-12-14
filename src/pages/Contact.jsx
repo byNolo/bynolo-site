@@ -66,10 +66,10 @@ export default function Contact() {
       <section className="px-5 pb-12 pt-32 sm:px-8 lg:px-12 lg:pt-40">
         <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:items-end">
           <div>
-            <h1 className="text-5xl font-semibold leading-[0.98] text-white sm:text-6xl lg:text-7xl">Tell me what you want to build.</h1>
+            <h1 className="text-5xl font-semibold leading-[0.98] text-white sm:text-6xl lg:text-7xl">Tell us what you want to build.</h1>
           </div>
           <p className="max-w-2xl text-lg leading-8 text-zinc-300">
-            A good first message does not need a perfect brief. Send the goal, the rough shape, the audience, and what would make the project feel like a win.
+            You don’t need a finished spec to reach out. Share the goal, rough scope, timeline, and what a good outcome looks like—I’ll reply directly with next steps or a few clarifying questions.
           </p>
         </div>
       </section>
@@ -104,6 +104,9 @@ export default function Contact() {
                 <li>Small web apps, dashboards, tools, and API-backed workflows.</li>
                 <li>Self-hosted systems, automations, and practical integrations.</li>
               </ul>
+              <p className="mt-4 border-t border-green-300/15 pt-4 text-xs text-zinc-400">
+                Typical response time: within 1–2 business days.
+              </p>
             </div>
           </aside>
 

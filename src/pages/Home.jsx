@@ -66,7 +66,7 @@ export default function Home() {
               Written, designed, and deployed <span className="brand-gradient">byNolo</span>.
             </h1>
             <p className="mt-6 max-w-2xl text-lg leading-8 text-zinc-300 sm:text-xl">
-              I build polished web products with the practical parts included: front ends, APIs, auth, deployment, and the little details that make a site feel hand-made.
+              byNolo builds polished web products with the practical parts included: front ends, APIs, auth, deployment, and the details that make software feel solid.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <ButtonLink href="/projects">
@@ -107,8 +107,8 @@ export default function Home() {
                   <ServerCog className="h-5 w-5" aria-hidden="true" />
                 </div>
                 <div>
-                  <p className="text-sm font-semibold text-white">Independent projects, from idea to deployment.</p>
-                  <p className="text-xs text-zinc-400">Explore the work and try the tools I build.</p>
+                  <p className="text-sm font-semibold text-white">Independent software studio, from idea to deployment.</p>
+                  <p className="text-xs text-zinc-400">Client builds, live products, and self-hosted tools operated by byNolo.</p>
                 </div>
               </div>
             </div>
@@ -118,8 +118,8 @@ export default function Home() {
 
       <Section
         eyebrow="Selected work"
-        title="A few things I’ve built."
-        copy="Web apps, shared services, and experiments. Explore what each one does and try it for yourself."
+        title="Recent launches & products."
+        copy="Web apps, shared infrastructure, and tools running in production."
       >
         {featured.length > 0 ? (
           <div className="grid gap-6 lg:grid-cols-3">
@@ -145,7 +145,7 @@ export default function Home() {
         )}
       </Section>
 
-      <Section eyebrow="What I build" title="Websites, apps, and the systems behind them.">
+      <Section eyebrow="What we build" title="Websites, apps, and the systems behind them.">
         <div className="grid gap-4 lg:grid-cols-3">
           {[Code2, Layers3, Compass].map((Icon, index) => (
             <article key={services[index].title} className="rounded-[1.5rem] border border-white/10 bg-white/[0.04] p-6">
@@ -173,9 +173,9 @@ export default function Home() {
       <section className="px-5 py-16 sm:px-8 lg:px-12 lg:py-24">
         <div className="mx-auto grid max-w-7xl gap-8 rounded-[2rem] border border-green-300/20 bg-green-300/[0.06] p-6 sm:p-8 lg:grid-cols-[0.85fr_1.15fr] lg:p-10">
           <div>
-            <h2 className="text-3xl font-semibold text-white sm:text-4xl">Explore the apps and tools.</h2>
+            <h2 className="text-3xl font-semibold text-white sm:text-4xl">Explore byNolo products & tools.</h2>
             <p className="mt-4 text-zinc-300">
-              Find a tool, see what it does, and open it from the hub. Each listing includes its current development status.
+              Browse the live apps, shared services, and in-house tools operated under byNolo, along with their current status.
             </p>
             <Link to="/hub" className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-green-300 transition hover:text-green-200">
               Open hub <ArrowRight className="h-4 w-4" aria-hidden="true" />

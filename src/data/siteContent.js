@@ -181,4 +181,4 @@ export const principles = [
   },
 ];
 
-export const stack = ["React", "Vite", "Tailwind", "Framer Motion", "Flask", "Python", "SQLite", "Docker", "Home Assistant"];
+export const stack = ["React", "Vite", "Tailwind", "Framer Motion", "Flask", "Python", "SQLite", "Docker"];

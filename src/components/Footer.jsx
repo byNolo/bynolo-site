@@ -8,8 +8,8 @@ export default function Footer() {
           &copy; {new Date().getFullYear()}{" "}
           <span className="brand-gradient font-semibold">
             byNolo
-          </span>
-          . Built, hosted, and tuned with care.
+          </span>{" "}
+          &middot; Ontario, Canada. Built, hosted, and maintained with care.
         </p>
         <div className="flex flex-wrap gap-4">
           <Link to="/privacy" className="transition hover:text-green-300">Privacy</Link>
