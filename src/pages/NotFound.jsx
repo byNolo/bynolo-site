@@ -1,53 +1,62 @@
-import React from 'react';
-import { motion } from 'framer-motion';
-import { Link } from 'react-router-dom';
+import { motion, useReducedMotion } from "framer-motion";
+import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { Link } from "react-router-dom";
+import PageShell from "../components/PageShell";
+import { ButtonLink, Pill } from "../components/ui";
+
+const quickLinks = [
+  { to: "/projects", label: "Projects" },
+  { to: "/hub", label: "Hub" },
+  { to: "/about", label: "About" },
+  { to: "/contact", label: "Contact" },
+];
 
 export default function NotFound() {
-  return (
-    <div className="min-h-screen bg-gray-950 text-white flex items-center justify-center">
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6 }}
-        className="text-center px-6"
-      >
-        <motion.div
-          initial={{ scale: 0.8 }}
-          animate={{ scale: 1 }}
-          transition={{ delay: 0.2, duration: 0.5 }}
-          className="mb-8"
-        >
-          <h1 className="text-8xl md:text-9xl font-bold text-green-400 mb-4">404</h1>
-          <h2 className="text-3xl md:text-4xl font-bold mb-4">Page Not Found</h2>
-          <p className="text-xl text-gray-400 mb-8 max-w-md mx-auto">
-            The page you're looking for doesn't exist or has been moved.
-          </p>
-        </motion.div>
+  const reduceMotion = useReducedMotion();
 
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.4, duration: 0.5 }}
-          className="space-y-4"
-        >
-          <Link
-            to="/"
-            className="inline-flex items-center gap-2 px-8 py-4 bg-green-500 hover:bg-green-400 text-white font-medium rounded-xl transition-all duration-300 shadow-lg hover:shadow-xl"
+  return (
+    <PageShell>
+      <section className="flex min-h-[calc(100vh-5.5rem)] items-center px-5 pb-20 pt-32 sm:px-8 lg:px-12 lg:pt-40">
+        <div className="mx-auto w-full max-w-3xl">
+          <motion.div
+            initial={reduceMotion ? false : { opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, ease: "easeOut" }}
+            className="rounded-[2rem] border border-white/10 bg-zinc-950/70 p-8 text-center shadow-2xl shadow-black/30 backdrop-blur sm:p-12"
           >
-            Return Home
-            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
-            </svg>
-          </Link>
-          
-          <div className="flex flex-wrap justify-center gap-4 mt-6">
-            <Link to="/about" className="text-gray-400 hover:text-green-400 transition-colors">About</Link>
-            <Link to="/projects" className="text-gray-400 hover:text-green-400 transition-colors">Projects</Link>
-            <Link to="/hub" className="text-gray-400 hover:text-green-400 transition-colors">Hub</Link>
-            <Link to="/contact" className="text-gray-400 hover:text-green-400 transition-colors">Contact</Link>
-          </div>
-        </motion.div>
-      </motion.div>
-    </div>
+            <Pill tone="live">404 &middot; Not found</Pill>
+
+            <h1 className="brand-gradient mt-6 text-7xl font-semibold tracking-tight sm:text-8xl">404</h1>
+            <h2 className="mt-4 text-2xl font-semibold text-white sm:text-3xl">This page doesn&apos;t exist.</h2>
+            <p className="mx-auto mt-3 max-w-md text-base leading-7 text-zinc-400">
+              The link may be outdated or the route was moved. Head back home or jump straight to another section below.
+            </p>
+
+            <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+              <ButtonLink to="/">
+                <ArrowLeft className="h-4 w-4" aria-hidden="true" /> Return home
+              </ButtonLink>
+              <ButtonLink to="/projects" variant="secondary">
+                See the work <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </ButtonLink>
+            </div>
+
+            <div className="mt-10 border-t border-white/10 pt-6">
+              <div className="flex flex-wrap justify-center gap-5 text-sm">
+                {quickLinks.map((item) => (
+                  <Link
+                    key={item.to}
+                    to={item.to}
+                    className="text-zinc-400 transition hover:text-green-300"
+                  >
+                    {item.label}
+                  </Link>
+                ))}
+              </div>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+    </PageShell>
   );
 }

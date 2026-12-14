@@ -26,7 +26,6 @@ const router = createBrowserRouter([
       { path: "/contact", element: <Contact /> },
       { path: "/privacy", element: <PrivacyPolicy /> },
       { path: "/terms", element: <TermsOfService /> },
-      { path: "*", element: <NotFound /> },
       { 
         path: "/hub", 
         element: (
@@ -42,6 +41,7 @@ const router = createBrowserRouter([
           </Suspense>
         )
       },
+      { path: "*", element: <NotFound /> },
     ],
   },
 ]);

@@ -1,46 +1,92 @@
-import React from "react";
+import { Link } from "react-router-dom";
+import PageShell from "../components/PageShell";
 
+const sections = [
+  {
+    title: "Acceptance of terms",
+    body: (
+      <p className="text-zinc-300">
+        By accessing or using <span className="text-white">bynolo.ca</span>, you agree to these Terms of Service. If you do not agree with these terms, please do not use this site.
+      </p>
+    ),
+  },
+  {
+    title: "Use of the site",
+    body: (
+      <ul className="list-disc space-y-2 pl-5 text-zinc-300">
+        <li>You agree to use the site only for lawful purposes.</li>
+        <li>You may not attempt to disrupt, overload, scrape abusively, or gain unauthorized access to the site or connected services.</li>
+      </ul>
+    ),
+  },
+  {
+    title: "Intellectual property",
+    body: (
+      <p className="text-zinc-300">
+        Unless otherwise noted (such as open-source repositories governed by their respective licenses on GitHub), all original copy, branding, visual assets, and code on this site belong to byNolo.
+      </p>
+    ),
+  },
+  {
+    title: "Client work & separate agreements",
+    body: (
+      <p className="text-zinc-300">
+        Submitting an inquiry or project brief through this website does not create a client relationship or binding contract. Paid engagements, deliverables, timelines, and ownership terms are governed by separate written agreements.
+      </p>
+    ),
+  },
+  {
+    title: "Disclaimer & limitation of liability",
+    body: (
+      <p className="text-zinc-300">
+        This website and any linked experimental tools are provided &ldquo;as is&rdquo; without warranties of any kind. To the fullest extent permitted by law, byNolo is not liable for any damages arising from your use of, or inability to use, this site.
+      </p>
+    ),
+  },
+  {
+    title: "Changes & contact",
+    body: (
+      <p className="text-zinc-300">
+        We may update these terms from time to time by updating the date above. Questions can be sent to{" "}
+        <a href="mailto:hello@bynolo.ca" className="text-green-300 underline decoration-green-300/40 underline-offset-4 transition hover:text-green-200">
+          hello@bynolo.ca
+        </a>{" "}
+        or via the{" "}
+        <Link to="/contact" className="text-green-300 underline decoration-green-300/40 underline-offset-4 transition hover:text-green-200">
+          contact page
+        </Link>
+        .
+      </p>
+    ),
+  },
+];
 
-const TermsOfService = () => (
-  <div className="min-h-screen bg-gradient-to-br from-gray-50 via-white to-gray-100 dark:from-gray-900 dark:via-gray-950 dark:to-gray-900 py-12 px-2 flex items-center justify-center">
-    <div className="w-full max-w-2xl bg-white/90 dark:bg-gray-900/90 rounded-2xl shadow-xl p-8 md:p-12 border border-gray-200 dark:border-gray-800 backdrop-blur-md">
-      <h1 className="text-4xl font-extrabold mb-6 text-gray-900 dark:text-white tracking-tight text-center drop-shadow-sm">Terms of Service</h1>
-      <p className="mb-6 text-sm text-gray-500 text-center">Last updated: August 17, 2025</p>
-      <Section title="Acceptance of Terms">
-        <p className="text-lg text-gray-700 dark:text-gray-300 leading-relaxed">By accessing or using our website, you agree to be bound by these Terms of Service. If you do not agree, please do not use our site.</p>
-      </Section>
-      <Section title="Use of the Site">
-        <ul className="list-disc list-inside space-y-1 text-gray-700 dark:text-gray-300">
-          <li>You agree to use the site only for lawful purposes.</li>
-          <li>You may not use the site to harm, harass, or infringe on the rights of others.</li>
-        </ul>
-      </Section>
-      <Section title="Intellectual Property">
-        <p className="text-gray-700 dark:text-gray-300">All content on this site is the property of the site owner or its licensors and is protected by copyright laws.</p>
-      </Section>
-      <Section title="Disclaimer">
-        <p className="text-gray-700 dark:text-gray-300">The site is provided "as is" without warranties of any kind. We do not guarantee the accuracy or completeness of any information on the site.</p>
-      </Section>
-      <Section title="Limitation of Liability">
-        <p className="text-gray-700 dark:text-gray-300">We are not liable for any damages arising from your use of the site.</p>
-      </Section>
-      <Section title="Changes to Terms">
-        <p className="text-gray-700 dark:text-gray-300">We may update these Terms of Service at any time. Continued use of the site constitutes acceptance of the new terms.</p>
-      </Section>
-      <Section title="Contact Us">
-        <p className="text-gray-700 dark:text-gray-300">If you have any questions about these Terms of Service, please contact us through the information provided on our website.</p>
-      </Section>
-    </div>
-  </div>
-);
-
-function Section({ title, children }) {
+export default function TermsOfService() {
   return (
-    <section className="mb-8">
-      <h2 className="text-2xl font-bold mb-3 mt-8 text-gray-900 dark:text-white border-b border-gray-200 dark:border-gray-700 pb-1">{title}</h2>
-      {children}
-    </section>
+    <PageShell>
+      <section className="px-5 pb-20 pt-32 sm:px-8 lg:px-12 lg:pt-40">
+        <div className="mx-auto max-w-4xl">
+          <p className="text-xs font-semibold uppercase tracking-[0.28em] text-green-300">Legal</p>
+          <h1 className="mt-4 text-4xl font-semibold tracking-tight text-white sm:text-5xl">Terms of Service</h1>
+          <p className="mt-3 text-sm text-zinc-400">Last updated: December 13, 2026</p>
+
+          <div className="mt-10 rounded-[2rem] border border-white/10 bg-zinc-950/70 p-6 shadow-2xl shadow-black/25 backdrop-blur sm:p-10">
+            <p className="text-base leading-7 text-zinc-300">
+              These terms govern your access to and use of <span className="text-white">bynolo.ca</span>, operated by{" "}
+              <span className="font-medium text-white">byNolo</span>.
+            </p>
+
+            <div className="mt-8 divide-y divide-white/10">
+              {sections.map((section) => (
+                <section key={section.title} className="py-6 first:pt-0 last:pb-0">
+                  <h2 className="mb-3 text-xl font-semibold text-white">{section.title}</h2>
+                  <div className="text-sm leading-7">{section.body}</div>
+                </section>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+    </PageShell>
   );
 }
-
-export default TermsOfService;

@@ -84,15 +84,13 @@ class ApiClient {
 const apiClient = new ApiClient();
 export default apiClient;
 
-// Named exports for individual methods
-export const {
-  getProjects,
-  getProject,
-  submitContactForm,
-  getStats,
-  getHubItems,
-  getHubItem,
-  getHubCategories,
-  getSiteSettings,
-  healthCheck
-} = apiClient;
+// Named exports for individual methods (bound to apiClient)
+export const getProjects = apiClient.getProjects.bind(apiClient);
+export const getProject = apiClient.getProject.bind(apiClient);
+export const submitContactForm = apiClient.submitContactForm.bind(apiClient);
+export const getStats = apiClient.getStats.bind(apiClient);
+export const getHubItems = apiClient.getHubItems.bind(apiClient);
+export const getHubItem = apiClient.getHubItem.bind(apiClient);
+export const getHubCategories = apiClient.getHubCategories.bind(apiClient);
+export const getSiteSettings = apiClient.getSiteSettings.bind(apiClient);
+export const healthCheck = apiClient.healthCheck.bind(apiClient);
